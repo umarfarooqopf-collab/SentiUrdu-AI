@@ -33,7 +33,7 @@ jupyter execute --inplace "Machine Learning.ipynb"
 jupyter execute --inplace "Deep learning.ipynb"
 ```
 
-Keep the dataset in the same folder as the notebooks. The first run downloads the NLTK tokenizer data. On a 20-thread CPU, with both notebooks running at once, the machine learning notebook took about 6 minutes and the deep learning notebook about 12. TensorFlow does not support GPUs on native Windows; use WSL2 for GPU training.
+Keep the dataset in the same folder as the notebooks. The first run downloads the NLTK tokenizer data. On a 20-thread CPU, with both notebooks running at once, the machine learning notebook took about 6 minutes and the deep learning notebook about 16. TensorFlow does not support GPUs on native Windows; use WSL2 for GPU training.
 
 ## Method
 
@@ -53,9 +53,9 @@ Scores are on the test set of 81,824 tweets. About 87% of the tweets are joy, so
 | Always "joy" (baseline) | 0.8681 | 0.1549 | 0.8068 |
 | **Linear SVM, TF-IDF unigrams + bigrams (best ML)** | 0.8405 | **0.2690** | 0.8366 |
 | Multinomial Naive Bayes, count unigrams + bigrams | 0.8587 | 0.2502 | 0.8399 |
-| **BiLSTM, FastText (best DL)** | 0.8648 | **0.2483** | 0.8434 |
-| GRU, FastText | 0.8702 | 0.2424 | 0.8453 |
-| LSTM, FastText | 0.8728 | 0.2424 | 0.8466 |
+| **BiLSTM, FastText (best DL)** | 0.8641 | **0.2473** | 0.8429 |
+| LSTM, FastText | 0.8699 | 0.2441 | 0.8451 |
+| GRU, FastText | 0.8702 | 0.2411 | 0.8447 |
 
 F1 score per emotion for the two best models:
 
@@ -68,7 +68,7 @@ F1 score per emotion for the two best models:
 | fear | 276 | 0.04 | 0.00 |
 | surprise | 223 | 0.04 | 0.00 |
 
-The notebooks contain the results for every model. Deep learning scores may vary slightly between runs because the embeddings are trained on several threads.
+The notebooks contain the results for every model. Both notebooks give the same results on every run. The deep learning models all score close together (Macro F1 0.235–0.247), so treat them as roughly equal rather than reading much into which one comes first.
 
 ## Limitations
 
