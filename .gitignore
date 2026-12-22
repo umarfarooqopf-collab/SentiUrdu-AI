@@ -28,3 +28,4 @@ desktop.ini
 *.h5
 *.joblib
 *.pkl
+fixture.json

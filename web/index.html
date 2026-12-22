@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SentiUrdu: read the emotion in Urdu text</title>
+  <meta name="description" content="Type Urdu text and see which of six emotions a model trained on Urdu tweets finds in it. Runs entirely in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D3F9B'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='serif'%3Eس%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <span class="wordmark">SentiUrdu</span>
+    <nav aria-label="Page">
+      <a href="#reliability">How reliable is it?</a>
+      <a href="https://github.com/umarfarooqopf-collab/SentiUrdu-AI">Source on GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="compose" aria-labelledby="title">
+      <h1 id="title">Read the emotion in Urdu text</h1>
+      <p class="lede">Type or paste a tweet in Urdu. A model trained on 294,564 Urdu tweets picks the closest of six emotions. Your text never leaves your browser.</p>
+
+      <label class="visually-hidden" for="text">Urdu text</label>
+      <textarea id="text" lang="ur" dir="rtl" rows="3" spellcheck="false"
+        placeholder="یہاں اردو میں کچھ لکھیں…" disabled></textarea>
+
+      <div class="examples" role="group" aria-label="Try an example">
+        <span class="examples-label">Try one:</span>
+        <button type="button" class="example" lang="ur">آج دل بہت اداس ہے</button>
+        <button type="button" class="example" lang="ur">مبارک ہو بہت بہت</button>
+        <button type="button" class="example" lang="ur">لعنت ہو ایسے لوگوں پر</button>
+        <button type="button" class="example" lang="ur">یہ کیسی منافقت ہے</button>
+        <button type="button" class="example" lang="ur">مجھے بہت ڈر لگ رہا ہے</button>
+      </div>
+      <button type="button" id="clear" class="clear" hidden>Clear text</button>
+    </section>
+
+    <section class="result" aria-live="polite" aria-labelledby="result-title">
+      <h2 id="result-title" class="visually-hidden">Result</h2>
+      <p id="status" class="status">Loading the model…</p>
+
+      <div id="answer" class="answer" hidden>
+        <p class="verdict">
+          <span id="emotion-ur" class="emotion-ur" lang="ur" dir="rtl"></span>
+          <span id="emotion-en" class="emotion-en"></span>
+        </p>
+        <p id="reliability-note" class="note"></p>
+        <p id="fallback-note" class="note note-warn" hidden></p>
+
+        <div class="detail">
+          <div>
+            <h3>All six emotions</h3>
+            <ol id="scores" class="scores"></ol>
+            <p class="fine">Longer bars mean a closer match. The scores are not percentages.</p>
+          </div>
+          <div>
+            <h3>Words behind this guess</h3>
+            <ul id="words" class="words"></ul>
+            <p class="fine"><span class="key key-for"></span> pointed toward <span id="words-emotion"></span> <span class="key key-against"></span> pointed away from it</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reliability" class="reliability" aria-labelledby="reliability-title">
+      <h2 id="reliability-title">How reliable is it?</h2>
+      <p>The model was tested on <span data-metric="test_tweets"></span> tweets it never saw during training. Most of those tweets express joy, so it recognises joy well and sadness reasonably. It rarely gets the other emotions right.</p>
+      <table class="f1-table">
+        <caption>F1 score per emotion on the test tweets (1 is perfect, 0 means never right)</caption>
+        <thead><tr><th scope="col">Emotion</th><th scope="col">Test tweets</th><th scope="col">F1 score</th></tr></thead>
+        <tbody id="f1-rows"></tbody>
+      </table>
+      <p>Accuracy alone is misleading here. Always answering “joy” would be right <span data-metric="majority_baseline_accuracy" data-percent></span> of the time, slightly more than this model’s <span data-metric="accuracy" data-percent></span>. The model is useful because it also finds sadness, anger and disgust, which that shortcut never does.</p>
+      <p>The tweets were labelled automatically from their emojis, not by people, so some labels are wrong. The model is a linear support vector machine on word and word-pair frequencies (TF-IDF), the best of the models compared in the project’s notebooks.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>SentiUrdu AI. Built from the project’s <a href="https://github.com/umarfarooqopf-collab/SentiUrdu-AI">notebooks on GitHub</a>.</p>
+  </footer>
+
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

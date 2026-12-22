@@ -1,0 +1,5 @@
+# Only the web/ folder is needed for the site
+*.xlsx
+*.ipynb
+.venv
+scripts

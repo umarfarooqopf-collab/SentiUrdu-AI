@@ -8,6 +8,8 @@ Emotion classification for Urdu tweets. Each tweet is assigned one of six emotio
 | `Deep learning.ipynb` | LSTM, BiLSTM and GRU networks with Word2Vec and FastText embeddings |
 | `Urdu Tweets Dataset.xlsx` | The dataset (about 95 MB) |
 | `requirements.txt` | Python packages, with the versions used for the results below |
+| `web/` | Website that runs the best model in the browser (see below) |
+| `scripts/` | Export the model for the website and check it matches Python |
 
 ## Setup
 
@@ -34,6 +36,29 @@ jupyter execute --inplace "Deep learning.ipynb"
 ```
 
 Keep the dataset in the same folder as the notebooks. The first run downloads the NLTK tokenizer data. On a 20-thread CPU, with both notebooks running at once, the machine learning notebook took about 6 minutes and the deep learning notebook about 16. TensorFlow does not support GPUs on native Windows; use WSL2 for GPU training.
+
+## Web interface
+
+The `web/` folder is a static website where you can type Urdu text and see which emotion the best model (Linear SVM on TF-IDF) finds, which words drove the guess, and how reliable that emotion is. The model runs in the browser, so no server is needed and typed text is never sent anywhere.
+
+**Deploy on Vercel:** import this GitHub repository in Vercel and click **Deploy**. `vercel.json` already points Vercel at the `web/` folder, and there is no build step. With the Vercel CLI, run `vercel` in the repository root instead.
+
+**Preview locally:**
+
+```bash
+python -m http.server 8000 --directory web
+```
+
+Then open http://localhost:8000. Opening `index.html` directly from disk does not work, because browsers block loading the model file that way.
+
+**After retraining**, regenerate the model file and check that the browser code still matches Python on every test tweet:
+
+```bash
+python scripts/export_web_model.py --fixture fixture.json
+node scripts/check_web_model.mjs fixture.json
+```
+
+The export script reuses the notebook's own data-preparation cells and refuses to export if its test score differs from the notebook's. In the latest check, cleaned text and predictions matched Python on all 81,824 test tweets.
 
 ## Method
 
