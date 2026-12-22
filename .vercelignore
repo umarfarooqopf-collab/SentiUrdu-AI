@@ -1,5 +1,9 @@
-# Only the web/ folder is needed for the site
+# The site is the static web/ folder. Hide the Python project so Vercel
+# does not mistake it for a Python app.
 *.xlsx
 *.ipynb
+*.py
+requirements.txt
+pyproject.toml
 .venv
 scripts
